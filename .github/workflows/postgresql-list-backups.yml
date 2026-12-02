@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
 
     environment:
-      name: ${{ inputs.environment }}
+      name: ${{ inputs.environment || 'test' }}
 
     env:
       DEPLOY_ENV: ${{ inputs.environment || 'test' }}
