@@ -1,6 +1,10 @@
 name: PostgreSQL - List Backups
 
 on:
+  push:
+    branches:
+      - 3186-pod-backup-realign-v1
+
   workflow_dispatch:
     inputs:
       environment:
