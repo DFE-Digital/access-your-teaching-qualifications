@@ -23,7 +23,7 @@ jobs:
       name: ${{ inputs.environment }}
 
     env:
-      DEPLOY_ENV: ${{ inputs.environment }}
+      DEPLOY_ENV: ${{ inputs.environment || 'test' }}
 
     steps:
       - uses: actions/checkout@v7
