@@ -13,5 +13,13 @@
   "devDependencies": {
     "@prettier/plugin-ruby": "^4.0.4",
     "prettier": "^3.9.10"
+  },
+  "resolutions": {
+    "basic-ftp": "^6.2.4",
+    "zod": "^4.6.6"
+  },
+  "overrides": {
+    "basic-ftp": "^6.2.4",
+    "zod": "^4.6.6"
   }
 }
