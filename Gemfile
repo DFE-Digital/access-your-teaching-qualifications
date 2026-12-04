@@ -49,7 +49,6 @@ group :development, :test do
   gem "pry-nav"
   gem "rspec"
   gem "rspec-rails"
-  gem "sinatra"
 end
 
 group :development do

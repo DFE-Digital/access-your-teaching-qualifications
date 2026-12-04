@@ -1,7 +1,8 @@
+require_relative "fake_api"
 require_relative "fake_qualifications_data"
 require_relative "fake_qualifications_data_with_nulling"
 
-class FakeQualificationsApi < Sinatra::Base
+class FakeQualificationsApi < FakeApi
   include FakeQualificationsData
 
   get "/v3/person" do
