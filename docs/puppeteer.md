@@ -22,6 +22,17 @@ You may need to move to an alternative version of Alpine that has a version of C
 
 For example, as of writing the Dockerfile is using `ruby:3.4.4-alpine3.20` as alpine 3.20 has a version of Chromium that is supported by puppeteer where as the image `ruby:3.4.4` uses alpine 3.22 which does not have a version of Chromium that is supported by puppeteer.
 
+### Forced versions of Puppeteer's dependencies
+
+`package.json` forces patched versions of `zod` and `basic-ftp` through `resolutions` (for yarn) and `overrides` (for npm), because Puppeteer 23 depends on versions with security advisories. Neither package loads when Grover renders a certificate:
+
+- `chromium-bidi` asks for zod 3 and loads only for WebDriver BiDi, and Grover drives Chrome over CDP. Under zod 4 it throws a `TypeError` instead of `InvalidArgumentException` when a BiDi command is invalid.
+- `get-uri` asks for basic-ftp 5. `proxy-agent` loads it only when Puppeteer downloads a browser through a proxy auto-config URL.
+
+When you upgrade Puppeteer, check whether its own dependencies already ask for these versions or later. If they do, remove both entries from `resolutions` and `overrides`.
+
+**Check the `yarn.lock` diff before you commit it.** A `yarn install` that re-resolves the whole lockfile on macOS has dropped the `@esbuild/*` entries for other platforms, and the Docker build's `yarn install --frozen-lockfile` needs `@esbuild/linux-x64`. Then update `yarn.lock` and `package-lock.json`.
+
 ## Other things to note
 
 ### The `--disable-gpu` flag

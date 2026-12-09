@@ -1,6 +1,7 @@
+require_relative "fake_api"
 require_relative "fake_npq_qualifications_data"
 
-class FakeNpqQualificationsApi < Sinatra::Base
+class FakeNpqQualificationsApi < FakeApi
   include FakeNpqQualificationsData
 
   get "/api/teacher-record-service/v1/qualifications/:trn" do
