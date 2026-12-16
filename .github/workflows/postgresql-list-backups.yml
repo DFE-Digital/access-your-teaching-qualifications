@@ -1,10 +1,6 @@
 name: PostgreSQL - List Backups
 
 on:
-  push:
-    branches:
-      - 3186-pod-backup-realign-v1
-
   workflow_dispatch:
     inputs:
       environment:
@@ -20,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
 
     environment:
-      name: ${{ inputs.environment || 'test' }}
+      name: ${{ inputs.environment }}
 
     env:
-      DEPLOY_ENV: ${{ inputs.environment || 'test' }}
+      DEPLOY_ENV: ${{ inputs.environment }}
 
     steps:
       - uses: actions/checkout@v7
@@ -39,7 +35,7 @@ jobs:
         shell: bash
         run: make -s ${DEPLOY_ENV} postgres-tools-action-inputs >> "$GITHUB_OUTPUT"
 
-      - uses: DFE-Digital/github-actions/postgres-tools@3186-pod-backup-make-generic
+      - uses: DFE-Digital/github-actions/postgres-tools@master
         with:
           azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
           azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
