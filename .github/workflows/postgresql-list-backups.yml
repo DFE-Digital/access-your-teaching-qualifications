@@ -45,6 +45,7 @@ jobs:
           azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           operation: list-backups
+          environment: ${{ env.DEPLOY_ENV }}
           # cluster-name: ${{ steps.derive_names.outputs.cluster_name }}
           # cluster-rg: ${{ steps.derive_names.outputs.cluster_rg }}
           # namespace: ${{ steps.derive_names.outputs.namespace }}
