@@ -1,6 +1,10 @@
 name: PostgreSQL - List Backups
 
 on:
+  push:
+    branches:
+      - 3186-pod-backup-realign-v1
+
   workflow_dispatch:
     inputs:
       environment:
@@ -16,10 +20,10 @@ jobs:
     runs-on: ubuntu-latest
 
     environment:
-      name: ${{ inputs.environment }}
+      name: ${{ inputs.environment || 'test' }}
 
     env:
-      DEPLOY_ENV: ${{ inputs.environment }}
+      DEPLOY_ENV: ${{ inputs.environment || 'test' }}
 
     steps:
       - uses: actions/checkout@v7
@@ -30,21 +34,21 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Derive PostgreSQL resource names
-        id: derive_names
-        shell: bash
-        run: make -s ${DEPLOY_ENV} postgres-tools-action-inputs >> "$GITHUB_OUTPUT"
+      # - name: Derive PostgreSQL resource names
+      #   id: derive_names
+      #   shell: bash
+      #   run: make -s ${DEPLOY_ENV} postgres-tools-action-inputs >> "$GITHUB_OUTPUT"
 
-      - uses: DFE-Digital/github-actions/postgres-tools@master
+      - uses: DFE-Digital/github-actions/postgres-tools@3186-pod-backup-make-generic
         with:
           azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
           azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           operation: list-backups
-          cluster-name: ${{ steps.derive_names.outputs.cluster_name }}
-          cluster-rg: ${{ steps.derive_names.outputs.cluster_rg }}
-          namespace: ${{ steps.derive_names.outputs.namespace }}
-          storage-account-name: ${{ steps.derive_names.outputs.storage_account_name }}
-          deployment-name: ${{ steps.derive_names.outputs.deployment_name }}
-          db-tools-pod-name: ${{ steps.derive_names.outputs.db_tools_pod_name }}
-          container-name: ${{ steps.derive_names.outputs.container_name }}
+          # cluster-name: ${{ steps.derive_names.outputs.cluster_name }}
+          # cluster-rg: ${{ steps.derive_names.outputs.cluster_rg }}
+          # namespace: ${{ steps.derive_names.outputs.namespace }}
+          # storage-account-name: ${{ steps.derive_names.outputs.storage_account_name }}
+          # deployment-name: ${{ steps.derive_names.outputs.deployment_name }}
+          # db-tools-pod-name: ${{ steps.derive_names.outputs.db_tools_pod_name }}
+          # container-name: ${{ steps.derive_names.outputs.container_name }}
