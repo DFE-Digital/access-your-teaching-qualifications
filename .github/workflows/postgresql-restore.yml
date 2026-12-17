@@ -46,7 +46,7 @@ jobs:
           azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
           azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          backup-file: ${{ inputs.backup-file }}
+          backup-file: ${{ inputs.backup-file || 'latest-backup.gz' }}
           destination-database: ${{ inputs.destination-database || 'testdb' }}
           destination-server: ${{ inputs.destination-server || 'test-server' }}
           service: ${{ vars.TEAMS_MSG_SERVICE_NAME || github.repository }}
