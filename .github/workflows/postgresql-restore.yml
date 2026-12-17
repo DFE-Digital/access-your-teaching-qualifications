@@ -48,7 +48,7 @@ jobs:
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           backup-file: ${{ inputs.backup-file || 'latest-backup.gz' }}
           destination-database: ${{ inputs.destination-database || 'testdb' }}
-          destination-server: ${{ inputs.destination-server || 'test-server' }}
+          destination-server: ${{ inputs.destination-server || 'testserver' }}
           service: ${{ vars.TEAMS_MSG_SERVICE_NAME || github.repository }}
           environment: ${{ env.DEPLOY_ENV }}
           teams-webhook-url: ${{ secrets.TEAMS_WEBHOOK_URL }}
