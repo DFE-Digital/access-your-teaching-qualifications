@@ -1,9 +1,6 @@
 name: PostgreSQL - Restore
 
 on:
-  push:
-    branches:
-      - 3186-pod-backup-realign-v1
   workflow_dispatch:
     inputs:
       environment:
@@ -32,13 +29,13 @@ jobs:
   restore:
     name: PostgreSQL Restore
     runs-on: ubuntu-latest
-    concurrency: backup_action${{ inputs.environment }}
+    concurrency: backup_restore_action_${{ inputs.environment }}
 
     environment:
-      name: ${{ inputs.environment  || 'test' }}
+      name: ${{ inputs.environment }}
 
     env:
-      DEPLOY_ENV: ${{ inputs.environment  || 'test' }}
+      DEPLOY_ENV: ${{ inputs.environment }}
 
     steps:
       - uses: DFE-Digital/github-actions/postgres-podbased-restore-backup@3186-pod-backup-make-generic
@@ -46,9 +43,9 @@ jobs:
           azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
           azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          backup-file: ${{ inputs.backup-file || 'latest-backup.gz' }}
-          destination-database: ${{ inputs.destination-database || 'testdb' }}
-          destination-server: ${{ inputs.destination-server || 'testserver' }}
+          backup-file: ${{ inputs.backup-file }}
+          destination-database: ${{ inputs.destination-database }}
+          destination-server: ${{ inputs.destination-server }}
           service: ${{ vars.TEAMS_MSG_SERVICE_NAME || github.repository }}
           environment: ${{ env.DEPLOY_ENV }}
           teams-webhook-url: ${{ secrets.TEAMS_WEBHOOK_URL }}
