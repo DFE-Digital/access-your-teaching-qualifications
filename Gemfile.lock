@@ -420,7 +420,10 @@ GEM
     parser (3.3.10.0)
       ast (~> 2.4.1)
       racc
-    pg (1.5.9)
+    pg (1.7.1-arm64-darwin)
+    pg (1.7.1-x86_64-darwin)
+    pg (1.7.1-x86_64-linux)
+    pg (1.7.1-x86_64-linux-musl)
     pp (0.6.4)
       prettyprint
     prettier_print (1.2.1)
@@ -739,7 +742,7 @@ DEPENDENCIES
   omniauth-rails_csrf_protection
   omniauth_openid_connect
   pagy
-  pg (~> 1.5)
+  pg (~> 1.7)
   prettier_print
   propshaft
   pry-nav
