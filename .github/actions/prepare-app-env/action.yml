@@ -37,7 +37,7 @@ runs:
       shell: bash
 
     # Set up yarn cache
-    - uses: actions/cache@v3
+    - uses: actions/cache@v6
       if: ${{ inputs.skip-node == 'false' }}
       with:
         path: ${{ steps.yarn-cache.outputs.dir }}
