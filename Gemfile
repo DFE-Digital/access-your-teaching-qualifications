@@ -12,7 +12,7 @@ gem "bootsnap", require: false
 gem "console1984"
 gem "dartsass-rails", "~> 0.5.1"
 gem "data_migrate"
-gem "dfe-analytics", github: "DFE-Digital/dfe-analytics", tag: "v1.14.2"
+gem "dfe-analytics", github: "DFE-Digital/dfe-analytics", tag: "v1.16.4"
 gem "faraday"
 gem "govuk-components", "~> 6.0"
 gem "govuk_design_system_formbuilder", "~> 6.4"
