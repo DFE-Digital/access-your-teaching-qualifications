@@ -30,7 +30,7 @@ runs:
   using: composite
 
   steps:
-    - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # Pinned at v3.1.2
+    - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # Pinned at v4.0.1
       with:
         terraform_version: 1.14.5
         terraform_wrapper: false
@@ -41,7 +41,7 @@ runs:
         azure-tenant-id: ${{ inputs.azure-tenant-id }}
         azure-subscription-id: ${{ inputs.azure-subscription-id }}
 
-    - uses: google-github-actions/auth@v2
+    - uses: google-github-actions/auth@v3
       with:
         project_id: teaching-qualifications
         workload_identity_provider: projects/708780292301/locations/global/workloadIdentityPools/access-your-teaching-qualificati/providers/access-your-teaching-qualificati
