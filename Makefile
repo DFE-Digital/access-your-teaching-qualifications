@@ -9,10 +9,34 @@ SERVICE_NAME = access-your-teaching-qualifications
 SERVICE_SHORT = aytq
 DOCKER_REPOSITORY = ghcr.io/dfe-digital/access-your-teaching-qualifications
 ### AKS ###
+NAMESPACE = $(shell jq -r '.namespace' terraform/application/config/$(CONFIG).tfvars.json)
+DEPLOYMENT_NAME ?= ${SERVICE_NAME}-${CONFIG}
+
 
 .PHONY: help
 help: ## Show this help
 	@grep -E '^[a-zA-Z\.\-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+
+
+##############################################################################
+# Postgres tools (backup, restore, interactive), shared recipes from DFE-Digital/github-actions
+##############################################################################
+
+POSTGRES_TOOLS_REF ?= 3186-pod-backup-make-generic
+POSTGRES_TOOLS_REPOSITORY ?= https://github.com/DFE-Digital/github-actions.git
+POSTGRES_TOOLS_CACHE_DIR ?= $(CURDIR)/tmp/postgres-tools
+POSTGRES_TOOLS_MAKEFILE = $(POSTGRES_TOOLS_CACHE_DIR)/postgres-tools/templates/postgres-tools.mk
+
+# Only fetch when a postgres tools goal is requested, otherwise use the cached copy if present
+ifneq ($(filter aks_db_job_% postgres-tools-%,$(MAKECMDGOALS)),)
+$(POSTGRES_TOOLS_MAKEFILE):
+	rm -rf $(POSTGRES_TOOLS_CACHE_DIR)
+	git -c advice.detachedHead=false clone --depth=1 --single-branch --branch $(POSTGRES_TOOLS_REF) $(POSTGRES_TOOLS_REPOSITORY) $(POSTGRES_TOOLS_CACHE_DIR)
+endif
+
+-include $(POSTGRES_TOOLS_MAKEFILE)
+
+
 
 ci: ## Run in automation environment
 	$(eval DISABLE_PASSCODE=true)
