@@ -4,13 +4,13 @@ class ApplicationController < ActionController::Base
   include DfE::Analytics::Requests
   default_form_builder(GOVUKDesignSystemFormBuilder::FormBuilder)
 
-  def trigger_request_event
+  def trigger_request_event(event_type = "web_request")
     return unless DfE::Analytics.enabled?
 
     request_event =
       DfE::Analytics::FilteredRequestEvent
         .new
-        .with_type("web_request")
+        .with_type(event_type)
         .with_request_details(request)
         .with_response_details(response)
         .with_request_uuid(RequestLocals.fetch(:dfe_analytics_request_id))

@@ -10,24 +10,31 @@ module "application_configuration" {
 
   is_rails_application = true
 
-  config_variables = {
-    HOSTING_ENVIRONMENT_NAME   = var.config
-    PGSSLMODE                  = local.postgres_ssl_mode
-    HOSTING_DOMAIN             = "https://${local.access_external_domain}"
-    CHECK_RECORDS_DOMAIN       = "https://${local.check_external_domain}"
-    DFE_SIGN_IN_REDIRECT_URL   = "https://${local.check_external_domain}/check-records/auth/dfe/callback"
-    AZURE_STORAGE_ACCOUNT_NAME = local.evidence_storage_account_name
-    AZURE_STORAGE_CONTAINER    = azurerm_storage_container.uploads.name
-    BIGQUERY_DATASET           = "events_${var.config}"
-    BIGQUERY_PROJECT_ID        = "teaching-qualifications"
-    BIGQUERY_TABLE_NAME        = "events"
-    RAILS_SERVE_STATIC_FILES   = "true"
-  }
-  secret_variables = merge({
-    DATABASE_URL             = module.postgres.url
-    REDIS_URL                = module.redis-cache.url
-    AZURE_STORAGE_ACCESS_KEY = azurerm_storage_account.evidence.primary_access_key
-  }, local.federated_auth_secrets)
+  config_variables = merge(
+    local.airbyte_variables,
+    {
+      HOSTING_ENVIRONMENT_NAME   = var.config
+      PGSSLMODE                  = local.postgres_ssl_mode
+      HOSTING_DOMAIN             = "https://${local.access_external_domain}"
+      CHECK_RECORDS_DOMAIN       = "https://${local.check_external_domain}"
+      DFE_SIGN_IN_REDIRECT_URL   = "https://${local.check_external_domain}/check-records/auth/dfe/callback"
+      AZURE_STORAGE_ACCOUNT_NAME = local.evidence_storage_account_name
+      AZURE_STORAGE_CONTAINER    = azurerm_storage_container.uploads.name
+      BIGQUERY_DATASET           = "events_${var.config}"
+      BIGQUERY_PROJECT_ID        = "teaching-qualifications"
+      BIGQUERY_TABLE_NAME        = "events"
+      RAILS_SERVE_STATIC_FILES   = "true"
+    }
+  )
+  secret_variables = merge(
+    local.airbyte_secrets,
+    {
+      DATABASE_URL             = module.postgres.url
+      REDIS_URL                = module.redis-cache.url
+      AZURE_STORAGE_ACCESS_KEY = azurerm_storage_account.evidence.primary_access_key
+    },
+    local.federated_auth_secrets
+  )
 }
 
 module "web_application" {
